@@ -1,77 +1,136 @@
-# Github Action功能样例
+<div align="center">
 
-原理：使用Github Action功能，运行python程序，实现无服务器的免费任务，比如天气推送，薅羊毛，签到
+# SampleV1 🚀
+_Un mini-projet d'automatisation sans serveur avec GitHub Actions_
 
-### 视频教程
+---
+---
 
-https://www.bilibili.com/video/BV11e411i7Xx/
+[![GitHub Actions](https://img.shields.io/badge/GitHub-Actions-blue?logo=githubactions)](https://github.com/features/actions)
+[![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-作者 **技术爬爬虾** 全网同名，转载请注明作者
+</div>
 
-## Part1 构建画爱心为可执行程序
-Fork本项目
+---
+---
 
-构架Windows 可执行程序:
-Actions-->画爱心Windows版-->run work flow-->结束后查看结果
--->Artifacts-->下载love_heart
+## 📖 À propos du projet
 
-构架Ubuntu 可执行程序:
-Actions-->画爱心Ubuntu版-->run work flow-->结束后查看结果
--->Artifacts-->下载love_heart
+**SampleV1** est un mini-projet qui utilise **GitHub Actions** pour exécuter gratuitement des tâches automatisées, sans serveur :
 
-构架MacOS 可执行程序:
-Actions-->画爱心MacOS版-->run work flow-->结束后查看结果
--->Artifacts-->下载love_heart
+- 🌤️ **Notification générale**(*envoyée via un site web*)
+- ✅ **Check-in automatique** (*connexion quotidienne sur un site web*)
 
+Le principe est simple : GitHub Actions exécute un script Python à intervalles réguliers (expression `cron`), ce qui remplace totalement un serveur ou un Raspberry Pi.
 
-## Part2 天气推送
+## 🧰 Prérequis
 
-### 申请公众号测试账户
+- Un compte [GitHub](https://www.github.com/)
+- Un compte [site web](https://www.google.fr/) (pour la notification et la connexion automatique)
+- Aucun serveur requis — tout tourne gratuitement sur GitHub
 
-使用微信扫码即可
-https://mp.weixin.qq.com/debug/cgi-bin/sandbox?t=sandbox/login
+## ⚙️ Installation
 
-进入页面以后我们来获取到这四个值 
-#### appID  appSecret openId template_id
-![image](https://github.com/tech-shrimp/FreeWechatPush/assets/154193368/bdb27abd-39cb-4e77-9b89-299afabc7330)
+1. **Forkez ce dépôt** en cliquant sur le bouton `Fork` en haut à droite de la page.
+2. Activez les **Actions** dans l'onglet du même nom de votre fork.
 
-想让谁收消息，谁就用微信扫二维码，然后出现在用户列表，获取微信号（openId）
- ![image](https://github.com/tech-shrimp/FreeWechatPush/assets/154193368/1327c6f5-5c92-4310-a10b-6f2956c1dd75)
+## 🌤️ Fonctionnalité 1 : Notification météo
 
-新增测试模板获得  template_id（模板ID）
- ![image](https://github.com/tech-shrimp/FreeWechatPush/assets/154193368/ec689f4d-6c0b-44c4-915a-6fd7ada17028)
+### Étape 1 — Créer un compte de test WeChat
 
-模板标题随便填，模板内容如下，可以根据需求自己定制
+Scannez le QR code avec WeChat à l'adresse suivante :
+👉 https://mp.weixin.qq.com/debug/cgi-bin/sandbox?t=sandbox/login
 
-模板内容：
+### Étape 2 — Récupérer les 4 valeurs nécessaires
+
+| Valeur | Comment l'obtenir |
+|---|---|
+| `appID` / `appSecret` | Affichés sur la page d'accueil du compte de test |
+| `openId` | Le destinataire scanne le QR code de test ; il apparaît dans la liste des utilisateurs |
+| `template_id` | Créez un modèle de test avec le contenu ci-dessous |
+
+Contenu du modèle (personnalisable) :
+
 ```copy
-今天：{{date.DATA}} 
-地区：{{region.DATA}} 
-天气：{{weather.DATA}} 
-气温：{{temp.DATA}} 
-风向：{{wind_dir.DATA}} 
-对你说的话：{{today_note.DATA}}
+Aujourd'hui : {{date.DATA}}
+Région : {{region.DATA}}
+Météo : {{weather.DATA}}
+Température : {{temp.DATA}}
+Direction du vent : {{wind_dir.DATA}}
+Message du jour : {{today_note.DATA}}
 ```
 
-### 项目配置 
-Fork本项目
-进入自己项目的Settings  ----> Secrets and variables ---> Actions --> New repository secret
-配置好以下四个值（见上文）
+### Étape 3 — Configurer les secrets
 
-<img width="590" alt="image" src="https://github.com/tech-shrimp/GithubActionSample/assets/154193368/9e6b799d-9230-4d3e-8966-6c6f49e9b89f">
+Dans votre fork : **Settings** → **Secrets and variables** → **Actions** → **New repository secret**, puis ajoutez les 4 valeurs (`appID`, `appSecret`, `openId`, `template_id`).
 
-进入自己项目的Action  ----> 天气预报推送 ---> weather_report.yml --> 修改cron表达式的执行时间
-<img width="503" alt="image" src="https://github.com/tech-shrimp/GithubActionSample/assets/154193368/badcc0fa-def5-428f-9238-fa6b549baefc">
+### Étape 4 — Programmer l'exécution
 
-## Part3 签到薅羊毛
-Fork本项目
-网页上打开：www.jd.com/ 再按F12打开控制台，再点击切换模式，切换到手机模式，刷新一下页面。如图所示
-![image](https://github.com/tech-shrimp/GithubActionSample/assets/154193368/44d01795-8c1e-4a56-bb0e-a36f74062dcb)
-在网络->m.jd.com找到Cookie
+Dans **Actions** → **Notification météo** → `weather_report.yml`, modifiez l'expression `cron` pour choisir l'heure d'envoi.
 
-<img width="935" alt="image" src="https://github.com/tech-shrimp/GithubActionSample/assets/154193368/97139add-a410-4e73-82d3-055c8136ed57">
+## ✅ Fonctionnalité 2 : Check-in automatique
 
-将其填入  Settings  ----> Secrets and variables ---> Actions --> New repository secret -->新增JD_COOKIE
-<img width="685" alt="image" src="https://github.com/tech-shrimp/GithubActionSample/assets/154193368/e28ee156-642a-4c25-94ff-d42af072aa15">
+### Étape 1 — Récupérer le cookie
 
-进入自己项目的Action  ----> 签到薅羊毛 ---> daily_sign.yml --> 修改cron表达式的执行时间
+1. Ouvrez www.jd.com et appuyez sur **F12** (console du navigateur).
+2. Activez le **mode mobile** (bascule d'appareil), puis actualisez la page.
+3. Dans l'onglet **Réseau (Network)** → `m.jd.com`, copiez la valeur du **Cookie**.
+
+### Étape 2 — Configurer le secret
+
+Dans **Settings** → **Secrets and variables** → **Actions** → **New repository secret**, ajoutez `JD_COOKIE` avec le cookie récupéré.
+
+### Étape 3 — Programmer l'exécution
+
+Dans **Actions** → **Check-in automatique** → `daily_sign.yml`, modifiez l'expression `cron`.
+
+## 📁 Structure du projet
+
+```
+SampleV1/
+├── .github/
+│   └── workflows/
+│       ├── weather_report.yml   # Notification météo
+│       └── daily_sign.yml       # Check-in automatique
+├── src/
+│   ├── weather_push.py          # Script météo
+│   └── daily_sign.py            # Script de check-in
+└── README.md
+```
+
+## 🗓️ Comprendre l'expression cron
+
+```text
+┌───────────── minute (0-59)
+│ ┌───────────── heure (0-23)
+│ │ ┌───────────── jour du mois (1-31)
+│ │ │ ┌───────────── mois (1-12)
+│ │ │ │ ┌───────────── jour de la semaine (0-6, dimanche = 0)
+│ │ │ │ │
+* * * * *
+```
+
+Exemple : `30 8 * * *` → exécution tous les jours à 8h30 (UTC).
+
+## 🤝 Contribuer
+
+Les contributions sont les bienvenues !
+
+1. Forkez le projet
+2. Créez une branche (`git checkout -b feature/ma-fonctionnalite`)
+3. Commitez vos changements (`git commit -m 'Ajout d'une fonctionnalité'`)
+4. Poussez la branche (`git push origin feature/ma-fonctionnalite`)
+5. Ouvrez une Pull Request
+
+## 📜 Licence
+
+Distribué sous licence MIT. Voir le fichier `LICENSE` pour plus d'informations.
+
+## 🙏 Remerciements
+
+- [Best-README-Template](https://github.com/othneildrew/Best-README-Template) — structure de ce README
+- [Tech Papa Xia](https://www.bilibili.com/video/BV11e411i7Xx/) — tutoriel vidéo d'origine
+- [GitHub Actions](https://github.com/features/actions) — exécution gratuite des tâches
+```
+
