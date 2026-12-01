@@ -1,12 +1,12 @@
-# 📚 Documentation — SampleV1
+# 📚 Documentation du dossier src/
 
-Documentation du projet SampleV1, sous licence **MIT** (voir [LICENSE](LICENSE)).
+**Documentation du dossier src/**, sous licence **MIT** (voir [LICENSE](LICENSE)).
 
-## Contenu du projet
+## Contenu du dossier
 
 - 🌤️ **`src/weather_push.py`** — Script de notification météo quotidienne (via OpenWeatherMap et PushPlus).
 - ✅ **`src/daily_sign.py`** — Script de check-in automatique quotidien.
-- 📖 **[README.md](../README.md)** — Présentation complète du projet, configuration des secrets et lancement des workflows.
+- 📖 **[README.md](../README.md)** — Présentation complète du dossier, configuration des secrets et lancement des workflows.
 
 ## Licence
 
