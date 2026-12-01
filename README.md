@@ -161,6 +161,9 @@ Message du jour : {{today_note.DATA}}
 
 Dans **Actions** → **Check-in automatique** → `daily_sign.yml`, ajustez l'expression `cron` selon vos besoins.
 
+### 📖 Guide complet :
+[docs/CONFIGURATION.md](docs/CONFIGURATION.md)
+
 ---
 
 ## 📁 Structure du projet
