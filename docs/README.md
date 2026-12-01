@@ -7,6 +7,7 @@ Documentation du projet SampleV1, sous licence **MIT** (voir [LICENSE](LICENSE))
 - 🗂️ **[STRUCTURE.md](STRUCTURE.md)** — Arborescence complète du projet et rôle de chaque dossier/fichier.
 - 📜 **[LICENSE](LICENSE)** — Texte de la licence MIT applicable à l'ensemble de ce dossier `docs/`.
 - 📖 **[README.md](../README.md)** — README principal à la racine : présentation du projet, secrets requis et lancement des workflows.
+- ⚙️ **[CONFIGURATION.md](CONFIGURATION.md)** — Paramétrage étape par étape des 2 workflows (secrets, variables, crons, tests).
 
 ## Scripts documentés
 
