@@ -6,7 +6,7 @@
 [![GitHub Actions](https://img.shields.io/badge/GitHub-Actions-blue?logo=githubactions)](https://github.com/features/actions)
 [![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)](https://www.python.org/)
 [![License: Apache 2.0](https://img.shields.io/badge/Licence-Apache_2.0-blue.svg)](LICENSE)
-[![Docs: MIT](https://img.shields.io/badge/Docs-MIT-green.svg)](docs/LICENSE)
+[![Docs: MIT](https://img.shields.io/badge/Docs-MIT-blue.svg)](docs/LICENSE)
 
 </div>
 
